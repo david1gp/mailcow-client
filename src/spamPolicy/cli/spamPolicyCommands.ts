@@ -16,14 +16,14 @@ import type { MailboxPolicyAddRequest } from "../mailboxPolicyAddRequest.js"
 import { mailboxPolicyBlList } from "../mailboxPolicyBlList.js"
 import { mailboxPolicyDelete } from "../mailboxPolicyDelete.js"
 import { mailboxPolicyWlList } from "../mailboxPolicyWlList.js"
-import { rspamdActionsGet } from "../rspamdActionsGet.js"
-import { rspamdMapEdit } from "../rspamdMapEdit.js"
 import { rsettingAdd } from "../rsettingAdd.js"
 import type { RsettingAddRequest } from "../rsettingAddRequest.js"
 import { rsettingDelete } from "../rsettingDelete.js"
 import { rsettingEdit } from "../rsettingEdit.js"
 import { rsettingGet } from "../rsettingGet.js"
 import { rsettingList } from "../rsettingList.js"
+import { rspamdActionsGet } from "../rspamdActionsGet.js"
+import { rspamdMapEdit } from "../rspamdMapEdit.js"
 
 function spamPolicyOptionalJsonFlag(brief: string) {
   return cliJsonFlagParam(brief) as { kind: "parsed"; parse: typeof String; optional: true; brief: string }

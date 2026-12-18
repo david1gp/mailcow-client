@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test"
+import type { MailcowClientConfig } from "../dist/client/mailcowClientConfigSchema.js"
 import {
   adminList,
   aliasAdd,
@@ -144,7 +145,6 @@ import {
   transportGet,
   transportList,
 } from "../dist/index.js"
-import type { MailcowClientConfig } from "../dist/client/mailcowClientConfigSchema.js"
 import { mailcowE2eCleanup } from "./mailcowE2eCleanup.js"
 import { mailcowE2eResultAssert } from "./mailcowE2eResultAssert.js"
 import { mailcowE2eRunId } from "./mailcowE2eRunId.js"

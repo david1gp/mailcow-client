@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, mock, test } from "bun:test"
-import { mailcowClientConfig } from "../src/client/mailcowClientConfig.js"
 import { aliasAdd } from "../src/aliases/aliasAdd.js"
 import { aliasDelete } from "../src/aliases/aliasDelete.js"
 import { aliasEdit } from "../src/aliases/aliasEdit.js"
@@ -9,6 +8,7 @@ import { timeLimitedAliasAdd } from "../src/aliases/timeLimitedAliasAdd.js"
 import { timeLimitedAliasDelete } from "../src/aliases/timeLimitedAliasDelete.js"
 import { timeLimitedAliasEdit } from "../src/aliases/timeLimitedAliasEdit.js"
 import { timeLimitedAliasList } from "../src/aliases/timeLimitedAliasList.js"
+import { mailcowClientConfig } from "../src/client/mailcowClientConfig.js"
 
 const baseUrl = "https://mail.example.com"
 

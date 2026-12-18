@@ -196,7 +196,7 @@ describe("mailcowRequest fetch sends X-API-Key and parses JSON", () => {
     let sentContentType: string | undefined
     globalThis.fetch = mock(async (_url, init) => {
       sentBody = init?.body as string
-      sentContentType = (init?.headers as Record<string, string>)["Content-Type"]
+      sentContentType = (init?.headers as Record<string, string> | undefined)?.["Content-Type"]
       return new Response(JSON.stringify([{ type: "success", msg: ["domain_added", "example.com"] }]), {
         status: 200,
       })

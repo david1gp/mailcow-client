@@ -32,30 +32,30 @@ All paths relative to `/api/v1`. `scripts/` = `~/cs/mailcow/scripts/`.
 
 ### GET (read) endpoints in use
 
-| Endpoint | Used in |
-|---|---|
-| `GET /get/domain/$domain` (single domain; `{}` when missing) | `linevast/import-linevast.sh:323`, `mailboxes/import-gmail.sh:222` (`:240` area), `mailboxes/ensure-direct-mailcow.sh:141`, `mailboxes/ensure-master-alias.sh:46` |
-| `GET /get/mailbox/all` (list) | `relay/ensure-linevast-relay.sh:76,113`, `mailboxes/ensure-allgroups-mail.sh:86,95`, `mailboxes/ensure-master-alias.sh:39,73`, `mailboxes/ensure-eventoren-aliases.sh:38,81`, `mailboxes/delete-authorized-mailboxes.sh:93,116` |
-| `GET /get/mailbox/$address` (single) | `linevast/import-linevast.sh:344`, `mailboxes/import-gmail.sh:243` (`:253` area), `mailboxes/ensure-direct-mailcow.sh:193` |
-| `GET /get/alias/all` (list) | `mailboxes/ensure-master-alias.sh:51`, `mailboxes/ensure-eventoren-aliases.sh:45` |
-| `GET /get/syncjobs/all` and `/get/syncjobs/all/no_log` (list; `no_log` variant omits logs) | `relay/ensure-linevast-relay.sh:65`, `linevast/import-linevast.sh:373,393`, `mailboxes/import-gmail.sh:271` (`:307` area) |
-| `GET /get/relayhost/all` (list; items contain a `password` field — parse with key allow-lists, never dump) | `relay/ensure-linevast-relay.sh:86,99`, `mailboxes/ensure-allgroups-mail.sh:86`, `mailboxes/import-gmail.sh:337` |
-| `GET /get/dkim/$domain` (returns `dkim_selector`, `dkim_txt`, …) | `dns/dns.sh:124`, `dns/dns-eventoren.sh:81`, `dns/dns-abikur.sh:261` — parsed with `python3 -c` / `json` extracting only `dkim_txt` |
-| `GET /get/fail2ban` (whitelist + ban config) | `instance/ensure-f2b-whitelist.sh:35` |
+| Endpoint                                                                                                   | Used in                                                                                                                                                                                                                         |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /get/domain/$domain` (single domain; `{}` when missing)                                               | `linevast/import-linevast.sh:323`, `mailboxes/import-gmail.sh:222` (`:240` area), `mailboxes/ensure-direct-mailcow.sh:141`, `mailboxes/ensure-master-alias.sh:46`                                                               |
+| `GET /get/mailbox/all` (list)                                                                              | `relay/ensure-linevast-relay.sh:76,113`, `mailboxes/ensure-allgroups-mail.sh:86,95`, `mailboxes/ensure-master-alias.sh:39,73`, `mailboxes/ensure-eventoren-aliases.sh:38,81`, `mailboxes/delete-authorized-mailboxes.sh:93,116` |
+| `GET /get/mailbox/$address` (single)                                                                       | `linevast/import-linevast.sh:344`, `mailboxes/import-gmail.sh:243` (`:253` area), `mailboxes/ensure-direct-mailcow.sh:193`                                                                                                      |
+| `GET /get/alias/all` (list)                                                                                | `mailboxes/ensure-master-alias.sh:51`, `mailboxes/ensure-eventoren-aliases.sh:45`                                                                                                                                               |
+| `GET /get/syncjobs/all` and `/get/syncjobs/all/no_log` (list; `no_log` variant omits logs)                 | `relay/ensure-linevast-relay.sh:65`, `linevast/import-linevast.sh:373,393`, `mailboxes/import-gmail.sh:271` (`:307` area)                                                                                                       |
+| `GET /get/relayhost/all` (list; items contain a `password` field — parse with key allow-lists, never dump) | `relay/ensure-linevast-relay.sh:86,99`, `mailboxes/ensure-allgroups-mail.sh:86`, `mailboxes/import-gmail.sh:337`                                                                                                                |
+| `GET /get/dkim/$domain` (returns `dkim_selector`, `dkim_txt`, …)                                           | `dns/dns.sh:124`, `dns/dns-eventoren.sh:81`, `dns/dns-abikur.sh:261` — parsed with `python3 -c` / `json` extracting only `dkim_txt`                                                                                             |
+| `GET /get/fail2ban` (whitelist + ban config)                                                               | `instance/ensure-f2b-whitelist.sh:35`                                                                                                                                                                                           |
 
 ### Mutating endpoints in use (for test-plan coverage, NOT probed)
 
-| Endpoint | Used in |
-|---|---|
-| `POST /add/domain` | `linevast/import-linevast.sh:341`, `mailboxes/import-gmail.sh:240`, `mailboxes/ensure-direct-mailcow.sh:167` |
-| `POST /edit/domain` | `mailboxes/ensure-direct-mailcow.sh:189`, `mailboxes/import-gmail.sh` (domain re-assert path) |
-| `POST /add/mailbox` | `linevast/import-linevast.sh:369`, `mailboxes/import-gmail.sh:268`, `mailboxes/ensure-direct-mailcow.sh:216` |
+| Endpoint                                                                                             | Used in                                                                                                                                                |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `POST /add/domain`                                                                                   | `linevast/import-linevast.sh:341`, `mailboxes/import-gmail.sh:240`, `mailboxes/ensure-direct-mailcow.sh:167`                                           |
+| `POST /edit/domain`                                                                                  | `mailboxes/ensure-direct-mailcow.sh:189`, `mailboxes/import-gmail.sh` (domain re-assert path)                                                          |
+| `POST /add/mailbox`                                                                                  | `linevast/import-linevast.sh:369`, `mailboxes/import-gmail.sh:268`, `mailboxes/ensure-direct-mailcow.sh:216`                                           |
 | `POST /edit/mailbox` (password re-assert, relayhost bind `{"items":[addr],"attr":{"relayhost":id}}`) | `linevast/import-linevast.sh:354`, `relay/ensure-linevast-relay.sh:111`, `mailboxes/import-gmail.sh:253,380`, `mailboxes/ensure-direct-mailcow.sh:237` |
-| `POST /delete/mailbox` (items array; verified before/after in script) | `mailboxes/delete-authorized-mailboxes.sh:98` |
-| `POST /add/alias` | `mailboxes/ensure-master-alias.sh:63`, `mailboxes/ensure-eventoren-aliases.sh:68` |
-| `POST /add/syncjob`, `POST /edit/syncjob` (incl. disable via `{"active":"0"}`) | `linevast/import-linevast.sh:387,429,455`, `mailboxes/import-gmail.sh:307,333`, `mailboxes/ensure-direct-mailcow.sh:263` |
-| `POST /add/relayhost`, `POST /edit/relayhost` | `relay/ensure-linevast-relay.sh:97`, `mailboxes/import-gmail.sh:353,372` |
-| `POST /edit/fail2ban` (`{"items":[...],"attr":{"action":"whitelist"\|"unban"}}`) | `instance/ensure-f2b-whitelist.sh:52,58` |
+| `POST /delete/mailbox` (items array; verified before/after in script)                                | `mailboxes/delete-authorized-mailboxes.sh:98`                                                                                                          |
+| `POST /add/alias`                                                                                    | `mailboxes/ensure-master-alias.sh:63`, `mailboxes/ensure-eventoren-aliases.sh:68`                                                                      |
+| `POST /add/syncjob`, `POST /edit/syncjob` (incl. disable via `{"active":"0"}`)                       | `linevast/import-linevast.sh:387,429,455`, `mailboxes/import-gmail.sh:307,333`, `mailboxes/ensure-direct-mailcow.sh:263`                               |
+| `POST /add/relayhost`, `POST /edit/relayhost`                                                        | `relay/ensure-linevast-relay.sh:97`, `mailboxes/import-gmail.sh:353,372`                                                                               |
+| `POST /edit/fail2ban` (`{"items":[...],"attr":{"action":"whitelist"\|"unban"}}`)                     | `instance/ensure-f2b-whitelist.sh:52,58`                                                                                                               |
 
 Supporting patterns worth reusing in the client: credentials for l1-side calls
 are passed as a base64 blob in `remote "bash -s $blob"` argv or via SSH stdin,
@@ -64,13 +64,13 @@ never in the remote command line (`import-linevast.sh:283`, `ensure-linevast-rel
 
 ### Additionally probed GET endpoints (existence/shape only)
 
-| Endpoint | Result |
-|---|---|
-| `GET /get/status/containers` | HTTP 200, `null` body at probe time |
-| `GET /get/mailq/all` | HTTP 200, empty list — **queue is empty** |
-| `GET /get/logs/postfix/10` | HTTP 200, list of 10 (bodies not inspected — may carry personal data) |
-| `GET /get/bcc/all` | HTTP 200, empty object |
-| `GET /get/qhandler` | HTTP 404 (`{"type":"error","msg":"..."}` shape) — does not exist |
+| Endpoint                     | Result                                                                |
+| ---------------------------- | --------------------------------------------------------------------- |
+| `GET /get/status/containers` | HTTP 200, `null` body at probe time                                   |
+| `GET /get/mailq/all`         | HTTP 200, empty list — **queue is empty**                             |
+| `GET /get/logs/postfix/10`   | HTTP 200, list of 10 (bodies not inspected — may carry personal data) |
+| `GET /get/bcc/all`           | HTTP 200, empty object                                                |
+| `GET /get/qhandler`          | HTTP 404 (`{"type":"error","msg":"..."}` shape) — does not exist      |
 
 ### Out of scope but adjacent
 
@@ -236,15 +236,15 @@ delete it at the end (teardown in reverse).
 
 ### 5.5 Dry-run / skip treatment
 
-| Area | Treatment | Reason |
-|---|---|---|
-| `POST /edit/fail2ban` ban/unban/flush | **Skip entirely** | §5.4, host lockout risk |
-| `POST` mail-queue ops | **Skip entirely** | collateral delivery impact |
-| Sync jobs (`/add\|/edit/syncjob`) pointing at Linevast/Gmail | **Dry-run only** (construct payload, assert shape, do not send; or bind to a disposable `mail.tm` IMAP box, never a real backend) | wrong `delete1`/`delete2` flags destroy real mail |
-| Relayhosts (`/add\|/edit/relayhost`) with real credentials | **Skip** (payload-shape only) | credential exposure + outbound rerouting |
-| Admin, BCC, quarantine, RSettings, spam-policy, TLS-policy endpoints | **Skip** (GET-shape only where it exists) | global delivery/security impact |
-| Domain add with `restart_sogo` | Send as-is once per run; do not loop over it | service flaps |
-| SMTP/IMAP send/receive | Protocol-level, self-to-self only | outside REST scope |
+| Area                                                                 | Treatment                                                                                                                         | Reason                                            |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `POST /edit/fail2ban` ban/unban/flush                                | **Skip entirely**                                                                                                                 | §5.4, host lockout risk                           |
+| `POST` mail-queue ops                                                | **Skip entirely**                                                                                                                 | collateral delivery impact                        |
+| Sync jobs (`/add\|/edit/syncjob`) pointing at Linevast/Gmail         | **Dry-run only** (construct payload, assert shape, do not send; or bind to a disposable `mail.tm` IMAP box, never a real backend) | wrong `delete1`/`delete2` flags destroy real mail |
+| Relayhosts (`/add\|/edit/relayhost`) with real credentials           | **Skip** (payload-shape only)                                                                                                     | credential exposure + outbound rerouting          |
+| Admin, BCC, quarantine, RSettings, spam-policy, TLS-policy endpoints | **Skip** (GET-shape only where it exists)                                                                                         | global delivery/security impact                   |
+| Domain add with `restart_sogo`                                       | Send as-is once per run; do not loop over it                                                                                      | service flaps                                     |
+| SMTP/IMAP send/receive                                               | Protocol-level, self-to-self only                                                                                                 | outside REST scope                                |
 
 ## 6. Fail2ban note (test-design input)
 
@@ -254,9 +254,9 @@ delete it at the end (teardown in reverse).
   both defaults present, `blacklist` empty.
 - Design consequence: every live-test run must (a) execute from a whitelisted
   egress IP, (b) re-assert the whitelist pre-flight, and (c) use `--max-time`
-  + single-flight requests — a burst of 401/403s from a wrong key is exactly
-  the pattern fail2ban counts. Store the API key once per process; never retry
-  auth failures in a loop.
+  - single-flight requests — a burst of 401/403s from a wrong key is exactly
+    the pattern fail2ban counts. Store the API key once per process; never retry
+    auth failures in a loop.
 
 ## 7. Existing test style to follow
 

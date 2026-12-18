@@ -74,31 +74,31 @@ Stdout is pretty JSON on success. Errors are Result JSON on stderr with exit cod
 
 One read example per context (`<ctx> --help` shows the mutating commands):
 
-| Context | Example |
-|---|---|
-| `domains` | `mailcow-client domains list` |
-| `mailboxes` | `mailcow-client mailboxes list` |
-| `aliases` | `mailcow-client aliases list` |
-| `alias-domains` | `mailcow-client alias-domains list` |
-| `resources` | `mailcow-client resources list` |
-| `domain-admins` | `mailcow-client domain-admins list` |
-| `admins` | `mailcow-client admins list` |
-| `filters` | `mailcow-client filters list` |
-| `sync-jobs` | `mailcow-client sync-jobs list` |
-| `app-passwords` | `mailcow-client app-passwords list` |
-| `oauth2-clients` | `mailcow-client oauth2-clients list` |
-| `policy` | `mailcow-client policy domain-wl-list --domain example.com` |
-| `tls` | `mailcow-client tls list` |
-| `routing` | `mailcow-client routing relayhost-list` |
-| `queue` | `mailcow-client queue list` |
-| `quarantine` | `mailcow-client quarantine list` |
-| `dkim` | `mailcow-client dkim get --domain example.com` |
-| `ratelimits` | `mailcow-client ratelimits domain-list` |
-| `fail2ban` | `mailcow-client fail2ban get` |
-| `logs` | `mailcow-client logs list --service postfix` |
-| `status` | `mailcow-client status version` |
-| `settings` | `mailcow-client settings password-policy-get` |
-| `fido2` | `mailcow-client fido2 registration-args` |
+| Context          | Example                                                     |
+| ---------------- | ----------------------------------------------------------- |
+| `domains`        | `mailcow-client domains list`                               |
+| `mailboxes`      | `mailcow-client mailboxes list`                             |
+| `aliases`        | `mailcow-client aliases list`                               |
+| `alias-domains`  | `mailcow-client alias-domains list`                         |
+| `resources`      | `mailcow-client resources list`                             |
+| `domain-admins`  | `mailcow-client domain-admins list`                         |
+| `admins`         | `mailcow-client admins list`                                |
+| `filters`        | `mailcow-client filters list`                               |
+| `sync-jobs`      | `mailcow-client sync-jobs list`                             |
+| `app-passwords`  | `mailcow-client app-passwords list`                         |
+| `oauth2-clients` | `mailcow-client oauth2-clients list`                        |
+| `policy`         | `mailcow-client policy domain-wl-list --domain example.com` |
+| `tls`            | `mailcow-client tls list`                                   |
+| `routing`        | `mailcow-client routing relayhost-list`                     |
+| `queue`          | `mailcow-client queue list`                                 |
+| `quarantine`     | `mailcow-client quarantine list`                            |
+| `dkim`           | `mailcow-client dkim get --domain example.com`              |
+| `ratelimits`     | `mailcow-client ratelimits domain-list`                     |
+| `fail2ban`       | `mailcow-client fail2ban get`                               |
+| `logs`           | `mailcow-client logs list --service postfix`                |
+| `status`         | `mailcow-client status version`                             |
+| `settings`       | `mailcow-client settings password-policy-get`               |
+| `fido2`          | `mailcow-client fido2 registration-args`                    |
 
 ## Scope
 
@@ -110,7 +110,7 @@ Session-only ops (no API-key use — the client has no cookie support, so these
 fail without a session): completing the FIDO2/WebAuthn ceremonies
 (`fido2RegistrationAdd`, `webauthnTfaRegistrationAdd`), `fido2FnEdit` (answers
 success but is a no-op for API callers), and the self-edits (`userSelfEdit`,
-`domainAdminSelfEdit`). The ceremony *args* GETs are issued to API-key callers.
+`domainAdminSelfEdit`). The ceremony _args_ GETs are issued to API-key callers.
 See [`docs/coverage.md`](./docs/coverage.md) for the full list.
 
 Known-broken upstream (source-verified, not worked around): `GET

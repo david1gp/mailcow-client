@@ -6,13 +6,13 @@ import { cliJsonFlagParam } from "../../cli/cliJsonFlagParam.js"
 import { cliJsonParse } from "../../cli/cliJsonParse.js"
 import { cliRunApi } from "../../cli/cliRunApi.js"
 import { cliScalarFlagParams } from "../../cli/cliScalarFlagParams.js"
-import type { AppPasswordAddRequest } from "../appPasswordAddRequest.js"
-import type { AppPasswordProtocol } from "../appPasswordProtocol.js"
 import { appPasswordAdd } from "../appPasswordAdd.js"
+import type { AppPasswordAddRequest } from "../appPasswordAddRequest.js"
 import { appPasswordDelete } from "../appPasswordDelete.js"
 import { appPasswordEdit } from "../appPasswordEdit.js"
 import { appPasswordGet } from "../appPasswordGet.js"
 import { appPasswordList } from "../appPasswordList.js"
+import type { AppPasswordProtocol } from "../appPasswordProtocol.js"
 
 function appPasswordOptionalJsonFlag(brief: string) {
   return cliJsonFlagParam(brief) as { kind: "parsed"; parse: typeof String; optional: true; brief: string }

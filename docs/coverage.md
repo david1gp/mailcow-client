@@ -17,32 +17,32 @@ schemas excluded) and were re-verified in the same review: **201 ops**.
 
 ## Context → ops → routed patterns
 
-| Context | Ops | Routed patterns covered |
-|---|---|---|
-| Domains | 13 | 13 (CRUD + templates + tags + footer + search) |
-| Mailboxes | 30 | 24 + convenience reads (reduced list, spam-score, sieve, last-login) |
-| Aliases | 9 | 9 (alias + time-limited alias CRUD) |
-| Alias domains | 5 | 5 |
-| Resources | 5 | 5 |
-| Domain admins | 8 | 8 (CRUD + da-acl + sso + self) |
-| Admins | 5 | 4 + list/get variants |
-| Sieve filters | 8 | 9 (global-filter add covers prefilter+postfilter) |
-| Sync jobs | 5 | 5 |
-| App passwords | 5 | 5 |
-| OAuth2 clients | 5 | 4 + list/get variants |
-| Spam policy / Rspamd | 15 | 8 + wl/bl × domain/mailbox + rsetting variants |
-| TLS / MTA-STS | 7 | 7 |
-| Routing | 25 | 16 + per-object get/list variants |
-| Mail queue | 4 | 4 (`mailqList` covers the raw passthrough; `postcatGet` reads bytes) |
-| Quarantine | 5 | 5 |
-| DKIM | 5 | 5 |
-| Ratelimits | 7 | 7 (rl-domain + rl-mbox list/get/edit + rlhash delete) |
-| Fail2ban | 3 | 3 (get + edit + banlist refresh; `logs/netfilter` lives under logs) |
-| Logs | 2 | 14 base patterns, 27 URL shapes (`logList` spans service × optional count; `rspamdStatsGet` covers rspamd-stats) |
-| Status | 7 | 6 leaf cases + `host/ip` `$extra` variant (containers, container, vmail, host, host/ip, version, identity-provider get) |
-| Settings | 17 | 16 inventoried + 1 unlisted (see deviations) |
-| FIDO2 | 6 | 6 |
-| **Total** | **201** | **213 inventoried + 1 unlisted (`delete/identity-provider`) = 214, all covered** |
+| Context              | Ops     | Routed patterns covered                                                                                                 |
+| -------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Domains              | 13      | 13 (CRUD + templates + tags + footer + search)                                                                          |
+| Mailboxes            | 30      | 24 + convenience reads (reduced list, spam-score, sieve, last-login)                                                    |
+| Aliases              | 9       | 9 (alias + time-limited alias CRUD)                                                                                     |
+| Alias domains        | 5       | 5                                                                                                                       |
+| Resources            | 5       | 5                                                                                                                       |
+| Domain admins        | 8       | 8 (CRUD + da-acl + sso + self)                                                                                          |
+| Admins               | 5       | 4 + list/get variants                                                                                                   |
+| Sieve filters        | 8       | 9 (global-filter add covers prefilter+postfilter)                                                                       |
+| Sync jobs            | 5       | 5                                                                                                                       |
+| App passwords        | 5       | 5                                                                                                                       |
+| OAuth2 clients       | 5       | 4 + list/get variants                                                                                                   |
+| Spam policy / Rspamd | 15      | 8 + wl/bl × domain/mailbox + rsetting variants                                                                          |
+| TLS / MTA-STS        | 7       | 7                                                                                                                       |
+| Routing              | 25      | 16 + per-object get/list variants                                                                                       |
+| Mail queue           | 4       | 4 (`mailqList` covers the raw passthrough; `postcatGet` reads bytes)                                                    |
+| Quarantine           | 5       | 5                                                                                                                       |
+| DKIM                 | 5       | 5                                                                                                                       |
+| Ratelimits           | 7       | 7 (rl-domain + rl-mbox list/get/edit + rlhash delete)                                                                   |
+| Fail2ban             | 3       | 3 (get + edit + banlist refresh; `logs/netfilter` lives under logs)                                                     |
+| Logs                 | 2       | 14 base patterns, 27 URL shapes (`logList` spans service × optional count; `rspamdStatsGet` covers rspamd-stats)        |
+| Status               | 7       | 6 leaf cases + `host/ip` `$extra` variant (containers, container, vmail, host, host/ip, version, identity-provider get) |
+| Settings             | 17      | 16 inventoried + 1 unlisted (see deviations)                                                                            |
+| FIDO2                | 6       | 6                                                                                                                       |
+| **Total**            | **201** | **213 inventoried + 1 unlisted (`delete/identity-provider`) = 214, all covered**                                        |
 
 Every op exported from `src/index.ts` is called from a `src/**/cli/*Commands.ts`
 file and reachable from the CLI root — enforced by

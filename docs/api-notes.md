@@ -83,17 +83,17 @@ Sources: `data/web/json_api.php`, `data/web/inc/sessions.inc.php`,
 The user asked about "get emails, send emails". The REST API covers **provisioning and policy**,
 not message I/O. Exact boundary per capability:
 
-| Capability | In REST API? | Real protocol/surface |
-|---|---|---|
-| List/read/search mailbox folders & messages | NO | IMAP (Dovecot 143/993) or SOGo webmail/ActiveSync |
-| Send a message | NO | SMTP submission (Postfix 587/465), authenticated |
-| Read a queued message | YES, narrowly | `GET /get/postcat/{qid}` returns raw queued bytes (queue inspection, not mailbox access) |
-| Quarantine triage | YES (metadata + actions) | `GET /get/quarantine/...`, `POST /edit/qitem` (release/learnham/learnspam), `POST /delete/qitem`; message store itself is rspamd-side |
-| Per-user Sieve scripts | YES (manage, not execute) | `POST /add|edit/filter`, `GET /get/filters`, global `prefilter/postfilter`; executed by Dovecot |
-| Calendar/contacts/tasks | NO | SOGo CalDAV/CardDAV/ActiveSync; REST has only `DELETE /delete/{eas_cache,sogo_profile}` cache wipes |
-| Password login / token mint for mail | NO | IMAP/SMTP auth (incl. app passwords created via `/add/app-passwd` with `protocols[]`), SOGo login, OAuth2 SSO flow |
-| Spam learning beyond ham/spam goto | Partial | `goto_spam/goto_ham` on aliases, `qitem` learn actions; no generic "train message" endpoint |
-| Server logs / queue / cert status | YES (observability) | `GET /get/logs/*`, `/get/mailq/*`, `/get/status/*`, ACME logs |
+| Capability                                  | In REST API?              | Real protocol/surface                                                                                                                 |
+| ------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| List/read/search mailbox folders & messages | NO                        | IMAP (Dovecot 143/993) or SOGo webmail/ActiveSync                                                                                     |
+| Send a message                              | NO                        | SMTP submission (Postfix 587/465), authenticated                                                                                      |
+| Read a queued message                       | YES, narrowly             | `GET /get/postcat/{qid}` returns raw queued bytes (queue inspection, not mailbox access)                                              |
+| Quarantine triage                           | YES (metadata + actions)  | `GET /get/quarantine/...`, `POST /edit/qitem` (release/learnham/learnspam), `POST /delete/qitem`; message store itself is rspamd-side |
+| Per-user Sieve scripts                      | YES (manage, not execute) | `POST /add                                                                                                                            | edit/filter`, `GET /get/filters`, global `prefilter/postfilter`; executed by Dovecot |
+| Calendar/contacts/tasks                     | NO                        | SOGo CalDAV/CardDAV/ActiveSync; REST has only `DELETE /delete/{eas_cache,sogo_profile}` cache wipes                                   |
+| Password login / token mint for mail        | NO                        | IMAP/SMTP auth (incl. app passwords created via `/add/app-passwd` with `protocols[]`), SOGo login, OAuth2 SSO flow                    |
+| Spam learning beyond ham/spam goto          | Partial                   | `goto_spam/goto_ham` on aliases, `qitem` learn actions; no generic "train message" endpoint                                           |
+| Server logs / queue / cert status           | YES (observability)       | `GET /get/logs/*`, `/get/mailq/*`, `/get/status/*`, ACME logs                                                                         |
 
 README wording: "manages domains, mailboxes, aliases, policies, DKIM, TLS, queue and quarantine;
 it cannot fetch or send mail — use IMAP/SMTP (or SOGo) for message content."
@@ -162,4 +162,3 @@ first split candidates: `mailboxes.ts` → `mailboxAcl.ts`/`mailboxTags.ts`, `se
 write-functions take `{items?, attr}` exactly like the router; never throw on HTTP-200
 `danger` envelopes; type `postcat` as bytes. Do NOT generate from `openapi.yaml` alone —
 it covers 44%; this inventory is the contract source.
-

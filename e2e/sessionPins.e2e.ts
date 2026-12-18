@@ -1,14 +1,16 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test"
-import { domainAdminSelfEdit } from "../dist/index.js"
-import { fido2FnEdit } from "../dist/index.js"
-import { fido2GetArgsGet } from "../dist/index.js"
-import { fido2RegistrationAdd } from "../dist/index.js"
-import { fido2RegistrationArgsGet } from "../dist/index.js"
-import { userSelfEdit } from "../dist/index.js"
-import { webauthnTfaGetArgsGet } from "../dist/index.js"
-import { webauthnTfaRegistrationAdd } from "../dist/index.js"
-import { webauthnTfaRegistrationArgsGet } from "../dist/index.js"
 import type { MailcowClientConfig } from "../dist/client/mailcowClientConfigSchema.js"
+import {
+  domainAdminSelfEdit,
+  fido2FnEdit,
+  fido2GetArgsGet,
+  fido2RegistrationAdd,
+  fido2RegistrationArgsGet,
+  userSelfEdit,
+  webauthnTfaGetArgsGet,
+  webauthnTfaRegistrationAdd,
+  webauthnTfaRegistrationArgsGet,
+} from "../dist/index.js"
 import { mailcowE2eSetup } from "./mailcowE2eSetup.js"
 
 let config: MailcowClientConfig
