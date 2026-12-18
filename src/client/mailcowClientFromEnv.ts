@@ -1,6 +1,6 @@
 import { createResultError, type Result } from "#result"
-import type { MailcowClientConfig } from "./mailcowClientConfigSchema.js"
 import { mailcowClientConfig } from "./mailcowClientConfig.js"
+import type { MailcowClientConfig } from "./mailcowClientConfigSchema.js"
 
 /**
  * Load mailcow client config from process.env (Bun auto-loads `.env` into process.env).

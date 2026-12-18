@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, mock, test } from "bun:test"
+import { mailcowClientConfig } from "../src/client/mailcowClientConfig.js"
 import { bccDestinationOptionsGet } from "../src/mailboxes/bccDestinationOptionsGet.js"
 import { mailboxActiveUserSieveGet } from "../src/mailboxes/mailboxActiveUserSieveGet.js"
 import { mailboxAdd } from "../src/mailboxes/mailboxAdd.js"
@@ -29,7 +30,6 @@ import { mailboxTemplateGet } from "../src/mailboxes/mailboxTemplateGet.js"
 import { mailboxTemplateList } from "../src/mailboxes/mailboxTemplateList.js"
 import { mailboxTlsPolicyEdit } from "../src/mailboxes/mailboxTlsPolicyEdit.js"
 import { mailboxUserAclEdit } from "../src/mailboxes/mailboxUserAclEdit.js"
-import { mailcowClientConfig } from "../src/client/mailcowClientConfig.js"
 
 const baseUrl = "https://mail.example.com"
 

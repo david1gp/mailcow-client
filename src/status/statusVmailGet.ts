@@ -2,9 +2,9 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { mailcowPathApi } from "../client/mailcowPathApi.js"
 import { mailcowRequest } from "../client/mailcowRequest.js"
+import type { StatusVmailDetails } from "./statusVmailDetails.js"
 import type { StatusVmailGetOptions } from "./statusVmailGetOptionsSchema.js"
 import { statusVmailGetOptionsSchema } from "./statusVmailGetOptionsSchema.js"
-import type { StatusVmailDetails } from "./statusVmailDetails.js"
 
 /**
  * `GET /get/status/vmail`. Admin-only in the router

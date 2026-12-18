@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import pkg from "../package.json" with { type: "json" }
-import { PACKAGE_VERSION, mailcowClientConfig, mailcowClientFromEnv, packageVersion } from "../src/index.js"
+import { mailcowClientConfig, mailcowClientFromEnv, PACKAGE_VERSION, packageVersion } from "../src/index.js"
 
 describe("smoke: package version matches package.json", () => {
   test("PACKAGE_VERSION is set", () => {

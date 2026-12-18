@@ -3,9 +3,9 @@ import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { mailcowPathApi } from "../client/mailcowPathApi.js"
 import { mailcowRequest } from "../client/mailcowRequest.js"
-import type { DomainAdminSsoToken } from "./domainAdminSsoToken.js"
 import type { DomainAdminSsoAddOptions } from "./domainAdminSsoAddOptionsSchema.js"
 import { domainAdminSsoAddOptionsSchema } from "./domainAdminSsoAddOptionsSchema.js"
+import type { DomainAdminSsoToken } from "./domainAdminSsoToken.js"
 
 /**
  * `POST /add/sso/domain-admin`. Returns the bare token payload

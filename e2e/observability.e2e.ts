@@ -1,22 +1,24 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test"
-import { bccDestinationOptionsGet } from "../dist/index.js"
-import { fail2banGet } from "../dist/index.js"
-import { globalFilterGet } from "../dist/index.js"
-import { identityProviderGet } from "../dist/index.js"
-import { logList } from "../dist/index.js"
-import { passwordPolicyGet } from "../dist/index.js"
-import { passwordPolicyHtmlGet } from "../dist/index.js"
-import { rspamdActionsGet } from "../dist/index.js"
-import { rspamdPresetList } from "../dist/index.js"
-import { rspamdStatsGet } from "../dist/index.js"
-import { sievePresetList } from "../dist/index.js"
-import { statusContainerGet } from "../dist/index.js"
-import { statusContainersList } from "../dist/index.js"
-import { statusHostGet } from "../dist/index.js"
-import { statusHostIpGet } from "../dist/index.js"
-import { statusVersionGet } from "../dist/index.js"
-import { statusVmailGet } from "../dist/index.js"
 import type { MailcowClientConfig } from "../dist/client/mailcowClientConfigSchema.js"
+import {
+  bccDestinationOptionsGet,
+  fail2banGet,
+  globalFilterGet,
+  identityProviderGet,
+  logList,
+  passwordPolicyGet,
+  passwordPolicyHtmlGet,
+  rspamdActionsGet,
+  rspamdPresetList,
+  rspamdStatsGet,
+  sievePresetList,
+  statusContainerGet,
+  statusContainersList,
+  statusHostGet,
+  statusHostIpGet,
+  statusVersionGet,
+  statusVmailGet,
+} from "../dist/index.js"
 import { mailcowE2eResultAssert } from "./mailcowE2eResultAssert.js"
 import { mailcowE2eSetup } from "./mailcowE2eSetup.js"
 
